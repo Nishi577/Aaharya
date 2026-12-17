@@ -1,4 +1,4 @@
-# 🔥 EMBER
+# Aaharya
 ### Bringing Warmth to Every Night Shift.
 
 **A sponsored meal-access network connecting night-shift workers, organisations and local kitchens through secure, community-powered meal benefits.**
