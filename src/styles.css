@@ -1,0 +1,124 @@
+/*
+ * Tailwind v4 entry: config lives here, with no tailwind.config.js or PostCSS plugin.
+ * Keep every @import in this top block. Never @import a remote URL: fonts are loaded
+ * with a <link> in src/routes/__root.tsx and named in the --font-* tokens below.
+ */
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+/* Ember: flat paper surfaces, 1px borders, no gradients, no shadows. */
+@theme {
+  --font-serif: "Newsreader", Georgia, serif;
+  --font-sans: "IBM Plex Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 2px);
+  --radius-md: var(--radius);
+  --radius-lg: var(--radius);
+  --radius-xl: var(--radius);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+}
+
+:root {
+  --radius: 6px;
+  /* paper #F7F2E8 */
+  --background: oklch(0.9623 0.0143 84.58);
+  /* ink #1E2A2B */
+  --foreground: oklch(0.2743 0.0166 202.59);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.2743 0.0166 202.59);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.2743 0.0166 202.59);
+  /* forest #1F4D45 */
+  --primary: oklch(0.3855 0.0523 180.35);
+  --primary-foreground: oklch(0.9623 0.0143 84.58);
+  --secondary: oklch(0.9623 0.0143 84.58);
+  --secondary-foreground: oklch(0.2743 0.0166 202.59);
+  --muted: oklch(0.9623 0.0143 84.58);
+  /* muted #6B6A63 */
+  --muted-foreground: oklch(0.523 0.0108 100.14);
+  /* amber #D9892B */
+  --accent: oklch(0.6984 0.1413 64.96);
+  --accent-foreground: oklch(0.2743 0.0166 202.59);
+  /* moss #5C7A4A */
+  --success: oklch(0.5435 0.0792 134.42);
+  --success-foreground: oklch(1 0 0);
+  /* brick #A63F2B */
+  --destructive: oklch(0.5067 0.1404 32.91);
+  --destructive-foreground: oklch(1 0 0);
+  /* border #E3DACB */
+  --border: oklch(0.8915 0.0225 80.68);
+  --input: oklch(0.8915 0.0225 80.68);
+  --ring: oklch(0.3855 0.0523 180.35);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    min-width: 1100px;
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.55;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-serif);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+}
+
+/* Big figures set in Newsreader 600. */
+@utility figure-num {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.01em;
+}
+
+/* Small uppercase mono label. */
+@utility label-mono {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
