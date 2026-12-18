@@ -1,13 +1,11 @@
 /*
  * Tailwind v4 entry: config lives here, with no tailwind.config.js or PostCSS plugin.
- * Keep every @import in this top block. Never @import a remote URL: fonts are loaded
- * with a <link> in src/routes/__root.tsx and named in the --font-* tokens below.
  */
 @import "tailwindcss" source(none);
 @source "../src";
 @import "tw-animate-css";
 
-/* Ember: flat paper surfaces, 1px borders, no gradients, no shadows. */
+/* WarmShift palette: Midnight Navy, Warm Amber/Orange, Soft Cream, Charcoal, Restrained Green. */
 @theme {
   --font-serif: "Newsreader", Georgia, serif;
   --font-sans: "IBM Plex Sans", system-ui, sans-serif;
@@ -18,7 +16,7 @@
   --radius-sm: calc(var(--radius) - 2px);
   --radius-md: var(--radius);
   --radius-lg: var(--radius);
-  --radius-xl: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -43,36 +41,34 @@
 }
 
 :root {
-  --radius: 6px;
-  /* paper #F7F2E8 */
-  --background: oklch(0.9623 0.0143 84.58);
-  /* ink #1E2A2B */
-  --foreground: oklch(0.2743 0.0166 202.59);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.2743 0.0166 202.59);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.2743 0.0166 202.59);
-  /* forest #1F4D45 */
-  --primary: oklch(0.3855 0.0523 180.35);
-  --primary-foreground: oklch(0.9623 0.0143 84.58);
-  --secondary: oklch(0.9623 0.0143 84.58);
-  --secondary-foreground: oklch(0.2743 0.0166 202.59);
-  --muted: oklch(0.9623 0.0143 84.58);
-  /* muted #6B6A63 */
-  --muted-foreground: oklch(0.523 0.0108 100.14);
-  /* amber #D9892B */
-  --accent: oklch(0.6984 0.1413 64.96);
-  --accent-foreground: oklch(0.2743 0.0166 202.59);
-  /* moss #5C7A4A */
-  --success: oklch(0.5435 0.0792 134.42);
-  --success-foreground: oklch(1 0 0);
-  /* brick #A63F2B */
-  --destructive: oklch(0.5067 0.1404 32.91);
-  --destructive-foreground: oklch(1 0 0);
-  /* border #E3DACB */
-  --border: oklch(0.8915 0.0225 80.68);
-  --input: oklch(0.8915 0.0225 80.68);
-  --ring: oklch(0.3855 0.0523 180.35);
+  --radius: 8px;
+  /* Soft Cream #FAF5EC */
+  --background: #faf5ec;
+  /* Charcoal #1E242B */
+  --foreground: #1e242b;
+  --card: #ffffff;
+  --card-foreground: #1e242b;
+  --popover: #ffffff;
+  --popover-foreground: #1e242b;
+  /* Midnight Navy #12233F */
+  --primary: #12233f;
+  --primary-foreground: #faf5ec;
+  --secondary: #f2ebe0;
+  --secondary-foreground: #1e242b;
+  --muted: #f2ebe0;
+  --muted-foreground: #5b636e;
+  /* Warm Amber/Orange #E28524 */
+  --accent: #e28524;
+  --accent-foreground: #12233f;
+  /* Restrained Green #2E6F4E */
+  --success: #2e6f4e;
+  --success-foreground: #ffffff;
+  /* Brick Red #B23B2A */
+  --destructive: #b23b2a;
+  --destructive-foreground: #ffffff;
+  --border: #e4dbcc;
+  --input: #e4dbcc;
+  --ring: #12233f;
 }
 
 @layer base {
@@ -85,12 +81,12 @@
   }
 
   body {
-    min-width: 1100px;
     background-color: var(--color-background);
     color: var(--color-foreground);
     font-family: var(--font-sans);
     font-size: 16px;
     line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
   }
 
   h1,
@@ -98,7 +94,7 @@
   h3 {
     font-family: var(--font-serif);
     font-weight: 600;
-    letter-spacing: -0.01em;
+    letter-spacing: -0.015em;
   }
 
   :focus-visible {
@@ -112,7 +108,7 @@
   font-family: var(--font-serif);
   font-weight: 600;
   line-height: 1;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.015em;
 }
 
 /* Small uppercase mono label. */
@@ -121,4 +117,49 @@
   font-size: 0.75rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
+}
+
+@keyframes aaharyaFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes aaharyaFloat {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes aaharyaAmbient {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scale(1.06);
+  }
+}
+
+@utility animate-fade-up {
+  animation: aaharyaFadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@utility animate-float-slow {
+  animation: aaharyaFloat 5.5s ease-in-out infinite;
+}
+
+@utility animate-ambient {
+  animation: aaharyaAmbient 8s ease-in-out infinite;
 }

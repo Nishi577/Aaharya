@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 
+import { DISH } from "@/data";
 import type { Worker } from "@/data";
 import {
   HOLD_SECONDS,
@@ -160,7 +161,7 @@ describe("settlement ledger", () => {
     expect(release(state, reservation.id, "CANCELLED", at(1)).ledger).toHaveLength(0);
     const out = scan(state, "EM-AAAA-0001", K.name, at(1));
     expect(out.state.ledger).toEqual([
-      { token: "EM-AAAA-0001", kitchen: K.name, meal: "Dal, rice, 2 rotis, sabzi", amount: 120, status: "PENDING" },
+      { token: "EM-AAAA-0001", kitchen: K.name, meal: DISH, amount: 120, status: "PENDING" },
     ]);
   });
 

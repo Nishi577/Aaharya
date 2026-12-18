@@ -81,12 +81,20 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     // twitter:image here: every page without its own would inherit the root's preview image.
     meta: [
       { charSet: "utf-8" },
-      { name: "viewport", content: "width=1100" },
-      { title: "Ember — A warm meal for every night shift" },
-      { name: "description", content: "Ember gives night-shift contract workers sponsored meal passes, redeemed by QR at partner kitchens across Mumbai." },
-      { name: "author", content: "Ember" },
-      { property: "og:title", content: "Ember — A warm meal for every night shift" },
-      { property: "og:description", content: "Ember gives night-shift contract workers sponsored meal passes, redeemed by QR at partner kitchens across Mumbai." },
+      { name: "viewport", content: "width=device-width, initial-scale=1" },
+      { title: "Aaharya — A little warmth for those who keep the city running." },
+      {
+        name: "description",
+        content:
+          "Aaharya connects night-shift workers with affordable meals through sponsored meal credits, local kitchens and verified community food partners.",
+      },
+      { name: "author", content: "Aaharya" },
+      { property: "og:title", content: "Aaharya — A little warmth for those who keep the city running." },
+      {
+        property: "og:description",
+        content:
+          "Aaharya connects night-shift workers with affordable meals through sponsored meal credits, local kitchens and verified community food partners.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],

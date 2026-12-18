@@ -10,63 +10,401 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as KitchenRouteImport } from './routes/kitchen'
-import { Route as SponsorRouteImport } from './routes/sponsor'
-import { Route as WorkerRouteImport } from './routes/worker'
+import { Route as OnboardingRouteImport } from './routes/onboarding'
+import { Route as VerificationRouteImport } from './routes/verification'
+import { Route as AdminDashboardRouteImport } from './routes/admin/dashboard'
+import { Route as AdminOrganisationsRouteImport } from './routes/admin/organisations'
+import { Route as AdminPartnersRouteImport } from './routes/admin/partners'
+import { Route as AdminReportsRouteImport } from './routes/admin/reports'
+import { Route as AdminTransactionsRouteImport } from './routes/admin/transactions'
+import { Route as AdminVerificationsRouteImport } from './routes/admin/verifications'
+import { Route as AuthForgotPasswordRouteImport } from './routes/auth/forgot-password'
+import { Route as AuthLoginRouteImport } from './routes/auth/login'
+import { Route as AuthSignupRouteImport } from './routes/auth/signup'
+import { Route as CommunityCollectionsRouteImport } from './routes/community/collections'
+import { Route as CommunityDashboardRouteImport } from './routes/community/dashboard'
+import { Route as KitchenIndexRouteImport } from './routes/kitchen/index'
+import { Route as KitchenDashboardRouteImport } from './routes/kitchen/dashboard'
+import { Route as KitchenEarningsRouteImport } from './routes/kitchen/earnings'
+import { Route as KitchenListingsRouteImport } from './routes/kitchen/listings'
+import { Route as KitchenRedemptionsRouteImport } from './routes/kitchen/redemptions'
+import { Route as SponsorIndexRouteImport } from './routes/sponsor/index'
+import { Route as SponsorDashboardRouteImport } from './routes/sponsor/dashboard'
+import { Route as SponsorProgrammesRouteImport } from './routes/sponsor/programmes'
+import { Route as SponsorReportsRouteImport } from './routes/sponsor/reports'
+import { Route as SponsorWorkersRouteImport } from './routes/sponsor/workers'
+import { Route as WorkerIndexRouteImport } from './routes/worker/index'
+import { Route as WorkerDashboardRouteImport } from './routes/worker/dashboard'
+import { Route as WorkerHistoryRouteImport } from './routes/worker/history'
+import { Route as WorkerMealsRouteImport } from './routes/worker/meals'
+import { Route as WorkerPassRouteImport } from './routes/worker/pass'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const KitchenRoute = KitchenRouteImport.update({
-  id: '/kitchen',
-  path: '/kitchen',
+const OnboardingRoute = OnboardingRouteImport.update({
+  id: '/onboarding',
+  path: '/onboarding',
   getParentRoute: () => rootRouteImport,
 } as any)
-const SponsorRoute = SponsorRouteImport.update({
-  id: '/sponsor',
-  path: '/sponsor',
+const VerificationRoute = VerificationRouteImport.update({
+  id: '/verification',
+  path: '/verification',
   getParentRoute: () => rootRouteImport,
 } as any)
-const WorkerRoute = WorkerRouteImport.update({
-  id: '/worker',
-  path: '/worker',
+const AdminDashboardRoute = AdminDashboardRouteImport.update({
+  id: '/admin/dashboard',
+  path: '/admin/dashboard',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminOrganisationsRoute = AdminOrganisationsRouteImport.update({
+  id: '/admin/organisations',
+  path: '/admin/organisations',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminPartnersRoute = AdminPartnersRouteImport.update({
+  id: '/admin/partners',
+  path: '/admin/partners',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminReportsRoute = AdminReportsRouteImport.update({
+  id: '/admin/reports',
+  path: '/admin/reports',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminTransactionsRoute = AdminTransactionsRouteImport.update({
+  id: '/admin/transactions',
+  path: '/admin/transactions',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminVerificationsRoute = AdminVerificationsRouteImport.update({
+  id: '/admin/verifications',
+  path: '/admin/verifications',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthForgotPasswordRoute = AuthForgotPasswordRouteImport.update({
+  id: '/auth/forgot-password',
+  path: '/auth/forgot-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthLoginRoute = AuthLoginRouteImport.update({
+  id: '/auth/login',
+  path: '/auth/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthSignupRoute = AuthSignupRouteImport.update({
+  id: '/auth/signup',
+  path: '/auth/signup',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CommunityCollectionsRoute = CommunityCollectionsRouteImport.update({
+  id: '/community/collections',
+  path: '/community/collections',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CommunityDashboardRoute = CommunityDashboardRouteImport.update({
+  id: '/community/dashboard',
+  path: '/community/dashboard',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const KitchenIndexRoute = KitchenIndexRouteImport.update({
+  id: '/kitchen/',
+  path: '/kitchen/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const KitchenDashboardRoute = KitchenDashboardRouteImport.update({
+  id: '/kitchen/dashboard',
+  path: '/kitchen/dashboard',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const KitchenEarningsRoute = KitchenEarningsRouteImport.update({
+  id: '/kitchen/earnings',
+  path: '/kitchen/earnings',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const KitchenListingsRoute = KitchenListingsRouteImport.update({
+  id: '/kitchen/listings',
+  path: '/kitchen/listings',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const KitchenRedemptionsRoute = KitchenRedemptionsRouteImport.update({
+  id: '/kitchen/redemptions',
+  path: '/kitchen/redemptions',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SponsorIndexRoute = SponsorIndexRouteImport.update({
+  id: '/sponsor/',
+  path: '/sponsor/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SponsorDashboardRoute = SponsorDashboardRouteImport.update({
+  id: '/sponsor/dashboard',
+  path: '/sponsor/dashboard',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SponsorProgrammesRoute = SponsorProgrammesRouteImport.update({
+  id: '/sponsor/programmes',
+  path: '/sponsor/programmes',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SponsorReportsRoute = SponsorReportsRouteImport.update({
+  id: '/sponsor/reports',
+  path: '/sponsor/reports',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SponsorWorkersRoute = SponsorWorkersRouteImport.update({
+  id: '/sponsor/workers',
+  path: '/sponsor/workers',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WorkerIndexRoute = WorkerIndexRouteImport.update({
+  id: '/worker/',
+  path: '/worker/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WorkerDashboardRoute = WorkerDashboardRouteImport.update({
+  id: '/worker/dashboard',
+  path: '/worker/dashboard',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WorkerHistoryRoute = WorkerHistoryRouteImport.update({
+  id: '/worker/history',
+  path: '/worker/history',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WorkerMealsRoute = WorkerMealsRouteImport.update({
+  id: '/worker/meals',
+  path: '/worker/meals',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WorkerPassRoute = WorkerPassRouteImport.update({
+  id: '/worker/pass',
+  path: '/worker/pass',
   getParentRoute: () => rootRouteImport,
 } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/kitchen': typeof KitchenRoute
-  '/sponsor': typeof SponsorRoute
-  '/worker': typeof WorkerRoute
+  '/onboarding': typeof OnboardingRoute
+  '/verification': typeof VerificationRoute
+  '/admin/dashboard': typeof AdminDashboardRoute
+  '/admin/organisations': typeof AdminOrganisationsRoute
+  '/admin/partners': typeof AdminPartnersRoute
+  '/admin/reports': typeof AdminReportsRoute
+  '/admin/transactions': typeof AdminTransactionsRoute
+  '/admin/verifications': typeof AdminVerificationsRoute
+  '/auth/forgot-password': typeof AuthForgotPasswordRoute
+  '/auth/login': typeof AuthLoginRoute
+  '/auth/signup': typeof AuthSignupRoute
+  '/community/collections': typeof CommunityCollectionsRoute
+  '/community/dashboard': typeof CommunityDashboardRoute
+  '/kitchen/dashboard': typeof KitchenDashboardRoute
+  '/kitchen/earnings': typeof KitchenEarningsRoute
+  '/kitchen/listings': typeof KitchenListingsRoute
+  '/kitchen/redemptions': typeof KitchenRedemptionsRoute
+  '/sponsor/dashboard': typeof SponsorDashboardRoute
+  '/sponsor/programmes': typeof SponsorProgrammesRoute
+  '/sponsor/reports': typeof SponsorReportsRoute
+  '/sponsor/workers': typeof SponsorWorkersRoute
+  '/worker/dashboard': typeof WorkerDashboardRoute
+  '/worker/history': typeof WorkerHistoryRoute
+  '/worker/meals': typeof WorkerMealsRoute
+  '/worker/pass': typeof WorkerPassRoute
+  '/kitchen/': typeof KitchenIndexRoute
+  '/sponsor/': typeof SponsorIndexRoute
+  '/worker/': typeof WorkerIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/kitchen': typeof KitchenRoute
-  '/sponsor': typeof SponsorRoute
-  '/worker': typeof WorkerRoute
+  '/onboarding': typeof OnboardingRoute
+  '/verification': typeof VerificationRoute
+  '/admin/dashboard': typeof AdminDashboardRoute
+  '/admin/organisations': typeof AdminOrganisationsRoute
+  '/admin/partners': typeof AdminPartnersRoute
+  '/admin/reports': typeof AdminReportsRoute
+  '/admin/transactions': typeof AdminTransactionsRoute
+  '/admin/verifications': typeof AdminVerificationsRoute
+  '/auth/forgot-password': typeof AuthForgotPasswordRoute
+  '/auth/login': typeof AuthLoginRoute
+  '/auth/signup': typeof AuthSignupRoute
+  '/community/collections': typeof CommunityCollectionsRoute
+  '/community/dashboard': typeof CommunityDashboardRoute
+  '/kitchen/dashboard': typeof KitchenDashboardRoute
+  '/kitchen/earnings': typeof KitchenEarningsRoute
+  '/kitchen/listings': typeof KitchenListingsRoute
+  '/kitchen/redemptions': typeof KitchenRedemptionsRoute
+  '/sponsor/dashboard': typeof SponsorDashboardRoute
+  '/sponsor/programmes': typeof SponsorProgrammesRoute
+  '/sponsor/reports': typeof SponsorReportsRoute
+  '/sponsor/workers': typeof SponsorWorkersRoute
+  '/worker/dashboard': typeof WorkerDashboardRoute
+  '/worker/history': typeof WorkerHistoryRoute
+  '/worker/meals': typeof WorkerMealsRoute
+  '/worker/pass': typeof WorkerPassRoute
+  '/kitchen': typeof KitchenIndexRoute
+  '/sponsor': typeof SponsorIndexRoute
+  '/worker': typeof WorkerIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/kitchen': typeof KitchenRoute
-  '/sponsor': typeof SponsorRoute
-  '/worker': typeof WorkerRoute
+  '/onboarding': typeof OnboardingRoute
+  '/verification': typeof VerificationRoute
+  '/admin/dashboard': typeof AdminDashboardRoute
+  '/admin/organisations': typeof AdminOrganisationsRoute
+  '/admin/partners': typeof AdminPartnersRoute
+  '/admin/reports': typeof AdminReportsRoute
+  '/admin/transactions': typeof AdminTransactionsRoute
+  '/admin/verifications': typeof AdminVerificationsRoute
+  '/auth/forgot-password': typeof AuthForgotPasswordRoute
+  '/auth/login': typeof AuthLoginRoute
+  '/auth/signup': typeof AuthSignupRoute
+  '/community/collections': typeof CommunityCollectionsRoute
+  '/community/dashboard': typeof CommunityDashboardRoute
+  '/kitchen/dashboard': typeof KitchenDashboardRoute
+  '/kitchen/earnings': typeof KitchenEarningsRoute
+  '/kitchen/listings': typeof KitchenListingsRoute
+  '/kitchen/redemptions': typeof KitchenRedemptionsRoute
+  '/sponsor/dashboard': typeof SponsorDashboardRoute
+  '/sponsor/programmes': typeof SponsorProgrammesRoute
+  '/sponsor/reports': typeof SponsorReportsRoute
+  '/sponsor/workers': typeof SponsorWorkersRoute
+  '/worker/dashboard': typeof WorkerDashboardRoute
+  '/worker/history': typeof WorkerHistoryRoute
+  '/worker/meals': typeof WorkerMealsRoute
+  '/worker/pass': typeof WorkerPassRoute
+  '/kitchen/': typeof KitchenIndexRoute
+  '/sponsor/': typeof SponsorIndexRoute
+  '/worker/': typeof WorkerIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/kitchen' | '/sponsor' | '/worker'
+  fullPaths:
+    | '/'
+    | '/onboarding'
+    | '/verification'
+    | '/admin/dashboard'
+    | '/admin/organisations'
+    | '/admin/partners'
+    | '/admin/reports'
+    | '/admin/transactions'
+    | '/admin/verifications'
+    | '/auth/forgot-password'
+    | '/auth/login'
+    | '/auth/signup'
+    | '/community/collections'
+    | '/community/dashboard'
+    | '/kitchen/dashboard'
+    | '/kitchen/earnings'
+    | '/kitchen/listings'
+    | '/kitchen/redemptions'
+    | '/sponsor/dashboard'
+    | '/sponsor/programmes'
+    | '/sponsor/reports'
+    | '/sponsor/workers'
+    | '/worker/dashboard'
+    | '/worker/history'
+    | '/worker/meals'
+    | '/worker/pass'
+    | '/kitchen/'
+    | '/sponsor/'
+    | '/worker/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/kitchen' | '/sponsor' | '/worker'
-  id: '__root__' | '/' | '/kitchen' | '/sponsor' | '/worker'
+  to:
+    | '/'
+    | '/onboarding'
+    | '/verification'
+    | '/admin/dashboard'
+    | '/admin/organisations'
+    | '/admin/partners'
+    | '/admin/reports'
+    | '/admin/transactions'
+    | '/admin/verifications'
+    | '/auth/forgot-password'
+    | '/auth/login'
+    | '/auth/signup'
+    | '/community/collections'
+    | '/community/dashboard'
+    | '/kitchen/dashboard'
+    | '/kitchen/earnings'
+    | '/kitchen/listings'
+    | '/kitchen/redemptions'
+    | '/sponsor/dashboard'
+    | '/sponsor/programmes'
+    | '/sponsor/reports'
+    | '/sponsor/workers'
+    | '/worker/dashboard'
+    | '/worker/history'
+    | '/worker/meals'
+    | '/worker/pass'
+    | '/kitchen'
+    | '/sponsor'
+    | '/worker'
+  id:
+    | '__root__'
+    | '/'
+    | '/onboarding'
+    | '/verification'
+    | '/admin/dashboard'
+    | '/admin/organisations'
+    | '/admin/partners'
+    | '/admin/reports'
+    | '/admin/transactions'
+    | '/admin/verifications'
+    | '/auth/forgot-password'
+    | '/auth/login'
+    | '/auth/signup'
+    | '/community/collections'
+    | '/community/dashboard'
+    | '/kitchen/dashboard'
+    | '/kitchen/earnings'
+    | '/kitchen/listings'
+    | '/kitchen/redemptions'
+    | '/sponsor/dashboard'
+    | '/sponsor/programmes'
+    | '/sponsor/reports'
+    | '/sponsor/workers'
+    | '/worker/dashboard'
+    | '/worker/history'
+    | '/worker/meals'
+    | '/worker/pass'
+    | '/kitchen/'
+    | '/sponsor/'
+    | '/worker/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  KitchenRoute: typeof KitchenRoute
-  SponsorRoute: typeof SponsorRoute
-  WorkerRoute: typeof WorkerRoute
+  OnboardingRoute: typeof OnboardingRoute
+  VerificationRoute: typeof VerificationRoute
+  AdminDashboardRoute: typeof AdminDashboardRoute
+  AdminOrganisationsRoute: typeof AdminOrganisationsRoute
+  AdminPartnersRoute: typeof AdminPartnersRoute
+  AdminReportsRoute: typeof AdminReportsRoute
+  AdminTransactionsRoute: typeof AdminTransactionsRoute
+  AdminVerificationsRoute: typeof AdminVerificationsRoute
+  AuthForgotPasswordRoute: typeof AuthForgotPasswordRoute
+  AuthLoginRoute: typeof AuthLoginRoute
+  AuthSignupRoute: typeof AuthSignupRoute
+  CommunityCollectionsRoute: typeof CommunityCollectionsRoute
+  CommunityDashboardRoute: typeof CommunityDashboardRoute
+  KitchenDashboardRoute: typeof KitchenDashboardRoute
+  KitchenEarningsRoute: typeof KitchenEarningsRoute
+  KitchenListingsRoute: typeof KitchenListingsRoute
+  KitchenRedemptionsRoute: typeof KitchenRedemptionsRoute
+  SponsorDashboardRoute: typeof SponsorDashboardRoute
+  SponsorProgrammesRoute: typeof SponsorProgrammesRoute
+  SponsorReportsRoute: typeof SponsorReportsRoute
+  SponsorWorkersRoute: typeof SponsorWorkersRoute
+  WorkerDashboardRoute: typeof WorkerDashboardRoute
+  WorkerHistoryRoute: typeof WorkerHistoryRoute
+  WorkerMealsRoute: typeof WorkerMealsRoute
+  WorkerPassRoute: typeof WorkerPassRoute
+  KitchenIndexRoute: typeof KitchenIndexRoute
+  SponsorIndexRoute: typeof SponsorIndexRoute
+  WorkerIndexRoute: typeof WorkerIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -78,25 +416,200 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/kitchen': {
-      id: '/kitchen'
+    '/onboarding': {
+      id: '/onboarding'
+      path: '/onboarding'
+      fullPath: '/onboarding'
+      preLoaderRoute: typeof OnboardingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/verification': {
+      id: '/verification'
+      path: '/verification'
+      fullPath: '/verification'
+      preLoaderRoute: typeof VerificationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/dashboard': {
+      id: '/admin/dashboard'
+      path: '/admin/dashboard'
+      fullPath: '/admin/dashboard'
+      preLoaderRoute: typeof AdminDashboardRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/organisations': {
+      id: '/admin/organisations'
+      path: '/admin/organisations'
+      fullPath: '/admin/organisations'
+      preLoaderRoute: typeof AdminOrganisationsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/partners': {
+      id: '/admin/partners'
+      path: '/admin/partners'
+      fullPath: '/admin/partners'
+      preLoaderRoute: typeof AdminPartnersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/reports': {
+      id: '/admin/reports'
+      path: '/admin/reports'
+      fullPath: '/admin/reports'
+      preLoaderRoute: typeof AdminReportsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/transactions': {
+      id: '/admin/transactions'
+      path: '/admin/transactions'
+      fullPath: '/admin/transactions'
+      preLoaderRoute: typeof AdminTransactionsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/verifications': {
+      id: '/admin/verifications'
+      path: '/admin/verifications'
+      fullPath: '/admin/verifications'
+      preLoaderRoute: typeof AdminVerificationsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth/forgot-password': {
+      id: '/auth/forgot-password'
+      path: '/auth/forgot-password'
+      fullPath: '/auth/forgot-password'
+      preLoaderRoute: typeof AuthForgotPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth/login': {
+      id: '/auth/login'
+      path: '/auth/login'
+      fullPath: '/auth/login'
+      preLoaderRoute: typeof AuthLoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth/signup': {
+      id: '/auth/signup'
+      path: '/auth/signup'
+      fullPath: '/auth/signup'
+      preLoaderRoute: typeof AuthSignupRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/community/collections': {
+      id: '/community/collections'
+      path: '/community/collections'
+      fullPath: '/community/collections'
+      preLoaderRoute: typeof CommunityCollectionsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/community/dashboard': {
+      id: '/community/dashboard'
+      path: '/community/dashboard'
+      fullPath: '/community/dashboard'
+      preLoaderRoute: typeof CommunityDashboardRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/kitchen/': {
+      id: '/kitchen/'
       path: '/kitchen'
-      fullPath: '/kitchen'
-      preLoaderRoute: typeof KitchenRouteImport
+      fullPath: '/kitchen/'
+      preLoaderRoute: typeof KitchenIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/sponsor': {
-      id: '/sponsor'
+    '/kitchen/dashboard': {
+      id: '/kitchen/dashboard'
+      path: '/kitchen/dashboard'
+      fullPath: '/kitchen/dashboard'
+      preLoaderRoute: typeof KitchenDashboardRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/kitchen/earnings': {
+      id: '/kitchen/earnings'
+      path: '/kitchen/earnings'
+      fullPath: '/kitchen/earnings'
+      preLoaderRoute: typeof KitchenEarningsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/kitchen/listings': {
+      id: '/kitchen/listings'
+      path: '/kitchen/listings'
+      fullPath: '/kitchen/listings'
+      preLoaderRoute: typeof KitchenListingsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/kitchen/redemptions': {
+      id: '/kitchen/redemptions'
+      path: '/kitchen/redemptions'
+      fullPath: '/kitchen/redemptions'
+      preLoaderRoute: typeof KitchenRedemptionsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sponsor/': {
+      id: '/sponsor/'
       path: '/sponsor'
-      fullPath: '/sponsor'
-      preLoaderRoute: typeof SponsorRouteImport
+      fullPath: '/sponsor/'
+      preLoaderRoute: typeof SponsorIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/worker': {
-      id: '/worker'
+    '/sponsor/dashboard': {
+      id: '/sponsor/dashboard'
+      path: '/sponsor/dashboard'
+      fullPath: '/sponsor/dashboard'
+      preLoaderRoute: typeof SponsorDashboardRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sponsor/programmes': {
+      id: '/sponsor/programmes'
+      path: '/sponsor/programmes'
+      fullPath: '/sponsor/programmes'
+      preLoaderRoute: typeof SponsorProgrammesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sponsor/reports': {
+      id: '/sponsor/reports'
+      path: '/sponsor/reports'
+      fullPath: '/sponsor/reports'
+      preLoaderRoute: typeof SponsorReportsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sponsor/workers': {
+      id: '/sponsor/workers'
+      path: '/sponsor/workers'
+      fullPath: '/sponsor/workers'
+      preLoaderRoute: typeof SponsorWorkersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/worker/': {
+      id: '/worker/'
       path: '/worker'
-      fullPath: '/worker'
-      preLoaderRoute: typeof WorkerRouteImport
+      fullPath: '/worker/'
+      preLoaderRoute: typeof WorkerIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/worker/dashboard': {
+      id: '/worker/dashboard'
+      path: '/worker/dashboard'
+      fullPath: '/worker/dashboard'
+      preLoaderRoute: typeof WorkerDashboardRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/worker/history': {
+      id: '/worker/history'
+      path: '/worker/history'
+      fullPath: '/worker/history'
+      preLoaderRoute: typeof WorkerHistoryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/worker/meals': {
+      id: '/worker/meals'
+      path: '/worker/meals'
+      fullPath: '/worker/meals'
+      preLoaderRoute: typeof WorkerMealsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/worker/pass': {
+      id: '/worker/pass'
+      path: '/worker/pass'
+      fullPath: '/worker/pass'
+      preLoaderRoute: typeof WorkerPassRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -104,9 +617,34 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  KitchenRoute: KitchenRoute,
-  SponsorRoute: SponsorRoute,
-  WorkerRoute: WorkerRoute,
+  OnboardingRoute: OnboardingRoute,
+  VerificationRoute: VerificationRoute,
+  AdminDashboardRoute: AdminDashboardRoute,
+  AdminOrganisationsRoute: AdminOrganisationsRoute,
+  AdminPartnersRoute: AdminPartnersRoute,
+  AdminReportsRoute: AdminReportsRoute,
+  AdminTransactionsRoute: AdminTransactionsRoute,
+  AdminVerificationsRoute: AdminVerificationsRoute,
+  AuthForgotPasswordRoute: AuthForgotPasswordRoute,
+  AuthLoginRoute: AuthLoginRoute,
+  AuthSignupRoute: AuthSignupRoute,
+  CommunityCollectionsRoute: CommunityCollectionsRoute,
+  CommunityDashboardRoute: CommunityDashboardRoute,
+  KitchenDashboardRoute: KitchenDashboardRoute,
+  KitchenEarningsRoute: KitchenEarningsRoute,
+  KitchenListingsRoute: KitchenListingsRoute,
+  KitchenRedemptionsRoute: KitchenRedemptionsRoute,
+  SponsorDashboardRoute: SponsorDashboardRoute,
+  SponsorProgrammesRoute: SponsorProgrammesRoute,
+  SponsorReportsRoute: SponsorReportsRoute,
+  SponsorWorkersRoute: SponsorWorkersRoute,
+  WorkerDashboardRoute: WorkerDashboardRoute,
+  WorkerHistoryRoute: WorkerHistoryRoute,
+  WorkerMealsRoute: WorkerMealsRoute,
+  WorkerPassRoute: WorkerPassRoute,
+  KitchenIndexRoute: KitchenIndexRoute,
+  SponsorIndexRoute: SponsorIndexRoute,
+  WorkerIndexRoute: WorkerIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
